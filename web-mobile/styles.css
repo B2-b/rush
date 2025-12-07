@@ -1,53 +1,62 @@
 /* ============================================
    Rush Hour - Vineyard Escape
    Premium Mobile Game Styles
+   French Vineyard Theme
    ============================================ */
 
-/* CSS Variables - French Vineyard Theme */
+/* CSS Variables - Extracted from Background Image */
 :root {
-    /* Primary Colors */
-    --vine-green: #4a7c3f;
-    --vine-green-dark: #3a5f32;
-    --vine-green-light: #6b9d5a;
-    --grape-purple: #7b4b8a;
-    --grape-purple-dark: #5c3868;
+    /* Vineyard Greens */
+    --vine-green: #5B8A3C;
+    --vine-green-dark: #3A5F32;
+    --vine-green-light: #8CB369;
+    --leaf-green: #4A7C3F;
 
-    /* Warm Earth Tones */
-    --stone-tan: #c4b896;
-    --stone-dark: #a39171;
-    --cobble-grey: #8a8578;
-    --wood-brown: #8b6914;
-    --wood-dark: #5d4037;
+    /* Grape Purples */
+    --grape-purple: #8B5A9A;
+    --grape-purple-dark: #6B4C7A;
+    --grape-purple-light: #A87DB8;
 
-    /* Accent Colors */
-    --primary-red: #c94c4c;
-    --primary-red-dark: #a63d40;
-    --gold-accent: #d4a847;
-    --cream: #f5f0e1;
-    --cream-dark: #e8e0cc;
+    /* Stone & Earth Tones */
+    --stone-tan: #C4B896;
+    --stone-warm: #D4C9A9;
+    --cobble-grey: #A39171;
+    --cobble-dark: #8A8578;
 
-    /* Sky & Lighting */
-    --sky-warm: #fff8dc;
-    --sunset-orange: #ffb347;
+    /* Wood Tones */
+    --wood-warm: #8B6914;
+    --wood-dark: #5D4037;
+    --wood-light: #A68B5B;
+
+    /* Sky & Atmosphere */
+    --sky-warm: #FFF8DC;
+    --sky-sunset: #FFE4B5;
+    --golden-hour: #F5DEB3;
+
+    /* Game Piece Colors */
+    --primary-red: #C94C4C;
+    --primary-red-dark: #A63D40;
+    --primary-red-light: #E06666;
 
     /* UI Colors */
-    --text-dark: #3d3a35;
-    --text-light: #f5f0e1;
-    --shadow-color: rgba(61, 58, 53, 0.3);
+    --cream: #F5F0E1;
+    --cream-dark: #E8E0CC;
+    --text-dark: #3D3A35;
+    --text-light: #FFF8F0;
+    --shadow: rgba(61, 58, 53, 0.4);
+    --shadow-dark: rgba(0, 0, 0, 0.5);
 
     /* Sizing */
-    --cell-size: min(14vw, 60px);
-    --board-padding: 12px;
     --border-radius: 12px;
     --border-radius-lg: 20px;
 
-    /* Safe areas for notched phones */
+    /* Safe areas */
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ============================================
-   Reset & Base Styles
+   Reset & Base
    ============================================ */
 
 *, *::before, *::after {
@@ -64,7 +73,6 @@ html, body {
 
 body {
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: linear-gradient(180deg, var(--sky-warm) 0%, var(--cream) 30%, var(--stone-tan) 100%);
     color: var(--text-dark);
     line-height: 1.4;
     -webkit-tap-highlight-color: transparent;
@@ -89,48 +97,17 @@ body {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.4s ease, visibility 0.4s ease;
-    padding-top: var(--safe-top);
-    padding-bottom: var(--safe-bottom);
+
+    /* THE VINEYARD BACKGROUND - Applied to all screens */
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .screen.active {
     opacity: 1;
     visibility: visible;
-}
-
-/* ============================================
-   Decorative Elements
-   ============================================ */
-
-.vine-decoration {
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    background: radial-gradient(ellipse at center, var(--vine-green) 20%, transparent 70%);
-    opacity: 0.3;
-    z-index: 0;
-}
-
-.vine-decoration.top-left {
-    top: 0;
-    left: 0;
-    transform: translate(-30%, -30%);
-}
-
-.vine-decoration.top-right {
-    top: 0;
-    right: 0;
-    transform: translate(30%, -30%);
-}
-
-.village-silhouette {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 100px;
-    background: linear-gradient(transparent, var(--stone-dark) 60%);
-    z-index: 0;
 }
 
 /* ============================================
@@ -140,25 +117,43 @@ body {
 #menu-screen {
     justify-content: center;
     align-items: center;
-    background:
-        radial-gradient(ellipse at top, rgba(255, 248, 220, 0.8) 0%, transparent 60%),
-        linear-gradient(180deg, var(--sky-warm) 0%, var(--cream) 40%, var(--stone-tan) 100%);
+    padding: 20px;
+    padding-top: calc(20px + var(--safe-top));
+    padding-bottom: calc(20px + var(--safe-bottom));
+}
+
+/* Decorative overlay for menu readability */
+#menu-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.2) 40%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+    pointer-events: none;
 }
 
 .menu-content {
-    text-align: center;
+    position: relative;
     z-index: 1;
-    padding: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
 }
 
+/* Title with premium styling */
 .game-title {
     font-family: 'Cinzel', serif;
     font-size: clamp(2.5rem, 12vw, 4rem);
     font-weight: 700;
-    color: var(--wood-dark);
+    color: var(--cream);
     text-shadow:
-        2px 2px 0 var(--gold-accent),
-        4px 4px 8px var(--shadow-color);
+        0 2px 0 var(--wood-dark),
+        0 4px 8px var(--shadow-dark),
+        0 0 40px rgba(212, 168, 71, 0.3);
     margin-bottom: 0.1em;
     letter-spacing: 0.05em;
 }
@@ -166,16 +161,18 @@ body {
 .game-subtitle {
     font-family: 'Cinzel', serif;
     font-size: clamp(1rem, 5vw, 1.5rem);
-    color: var(--grape-purple);
+    color: var(--golden-hour);
     font-weight: 600;
-    margin-bottom: 2rem;
-    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.15em;
+    text-shadow: 0 2px 4px var(--shadow-dark);
 }
 
+/* Menu Buttons - Wooden plank style */
 .menu-buttons {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.875rem;
     margin-bottom: 2rem;
 }
 
@@ -185,73 +182,113 @@ body {
     justify-content: center;
     gap: 0.75rem;
     padding: 1rem 2rem;
-    font-family: 'Lato', sans-serif;
+    font-family: 'Cinzel', serif;
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
-    transition: all 0.2s ease;
-    background: linear-gradient(145deg, var(--cream) 0%, var(--cream-dark) 100%);
+    transition: all 0.15s ease;
+    position: relative;
+
+    /* Wooden plank appearance */
+    background: linear-gradient(
+        180deg,
+        #D4A574 0%,
+        #C4956A 20%,
+        #B8895E 50%,
+        #A67B52 80%,
+        #8B6914 100%
+    );
     color: var(--text-dark);
     box-shadow:
-        0 4px 0 var(--stone-dark),
-        0 6px 12px var(--shadow-color);
-    min-width: 200px;
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 4px 0 #5D4037,
+        0 6px 12px var(--shadow-dark);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+    min-width: 220px;
 }
 
 .menu-btn:active {
-    transform: translateY(2px);
+    transform: translateY(3px);
     box-shadow:
-        0 2px 0 var(--stone-dark),
-        0 3px 6px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 1px 0 #5D4037,
+        0 2px 4px var(--shadow-dark);
 }
 
 .menu-btn.primary {
-    background: linear-gradient(145deg, var(--vine-green-light) 0%, var(--vine-green) 100%);
+    background: linear-gradient(
+        180deg,
+        var(--vine-green-light) 0%,
+        var(--vine-green) 30%,
+        #4A7040 70%,
+        var(--vine-green-dark) 100%
+    );
     color: var(--text-light);
     box-shadow:
-        0 4px 0 var(--vine-green-dark),
-        0 6px 12px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+        0 4px 0 #2D4A20,
+        0 6px 12px var(--shadow-dark);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .menu-btn.primary:active {
     box-shadow:
-        0 2px 0 var(--vine-green-dark),
-        0 3px 6px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+        0 1px 0 #2D4A20,
+        0 2px 4px var(--shadow-dark);
 }
 
 .btn-icon {
     font-size: 1.25rem;
 }
 
+/* Progress display */
 .progress-display {
     margin-top: 1.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 #progress-text {
     font-size: 0.875rem;
-    color: var(--stone-dark);
-    margin-bottom: 0.5rem;
+    color: var(--cream);
     display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
 }
 
 .progress-bar {
-    width: 200px;
-    height: 8px;
-    background: var(--cream-dark);
-    border-radius: 4px;
-    margin: 0.5rem auto 0;
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
     overflow: hidden;
-    box-shadow: inset 0 2px 4px var(--shadow-color);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--vine-green) 0%, var(--vine-green-light) 100%);
-    border-radius: 4px;
+    border-radius: 5px;
     transition: width 0.5s ease;
     width: 2.5%;
+    box-shadow: 0 0 10px rgba(139, 195, 105, 0.5);
+}
+
+/* Hide the old decorations - we have the real background now */
+.vine-decoration,
+.village-silhouette {
+    display: none;
 }
 
 /* ============================================
@@ -259,24 +296,41 @@ body {
    ============================================ */
 
 #level-screen {
-    background: linear-gradient(180deg, var(--cream) 0%, var(--stone-tan) 100%);
+    background-image: url('background.jpg');
+}
+
+#level-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    pointer-events: none;
 }
 
 .screen-header {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1rem;
     padding-top: calc(1rem + var(--safe-top));
-    background: linear-gradient(180deg, var(--wood-brown) 0%, var(--wood-dark) 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(93, 64, 55, 0.95) 0%,
+        rgba(93, 64, 55, 0.85) 100%
+    );
     color: var(--text-light);
-    box-shadow: 0 4px 12px var(--shadow-color);
+    box-shadow: 0 4px 20px var(--shadow-dark);
+    border-bottom: 3px solid var(--wood-dark);
 }
 
 .screen-header h2 {
     font-family: 'Cinzel', serif;
     font-size: 1.25rem;
     font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .spacer {
@@ -290,19 +344,22 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.1);
     border: none;
     color: var(--text-light);
     cursor: pointer;
     border-radius: var(--border-radius);
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .icon-btn:active {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(0.95);
 }
 
 .level-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
@@ -318,45 +375,70 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, var(--cream) 0%, var(--cream-dark) 100%);
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
     font-family: 'Cinzel', serif;
     font-size: 1.25rem;
     font-weight: 700;
+    transition: all 0.15s ease;
+
+    /* Wooden tile look */
+    background: linear-gradient(
+        145deg,
+        #E8DCC8 0%,
+        #D4C9A9 50%,
+        #C4B896 100%
+    );
     color: var(--text-dark);
     box-shadow:
-        0 3px 0 var(--stone-dark),
-        0 4px 8px var(--shadow-color);
-    transition: all 0.2s ease;
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 var(--cobble-dark),
+        0 5px 15px var(--shadow-dark);
 }
 
 .level-btn:active {
     transform: translateY(2px);
     box-shadow:
-        0 1px 0 var(--stone-dark),
-        0 2px 4px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 0 var(--cobble-dark),
+        0 2px 8px var(--shadow-dark);
 }
 
 .level-btn.completed {
-    background: linear-gradient(145deg, var(--vine-green-light) 0%, var(--vine-green) 100%);
+    background: linear-gradient(
+        145deg,
+        var(--vine-green-light) 0%,
+        var(--vine-green) 50%,
+        var(--vine-green-dark) 100%
+    );
     color: var(--text-light);
     box-shadow:
-        0 3px 0 var(--vine-green-dark),
-        0 4px 8px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 3px 0 #2D4A20,
+        0 5px 15px var(--shadow-dark);
 }
 
 .level-btn.current {
-    background: linear-gradient(145deg, var(--gold-accent) 0%, #c49a3d 100%);
+    background: linear-gradient(
+        145deg,
+        #FFD700 0%,
+        #DAA520 50%,
+        #B8860B 100%
+    );
     color: var(--wood-dark);
-    animation: pulse 2s infinite;
+    animation: pulse-gold 2s infinite;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 #8B6914,
+        0 5px 15px var(--shadow-dark),
+        0 0 20px rgba(255, 215, 0, 0.4);
 }
 
 .level-btn.locked {
-    background: var(--cobble-grey);
-    color: var(--stone-dark);
-    opacity: 0.6;
+    background: linear-gradient(145deg, #777 0%, #555 100%);
+    color: #999;
+    opacity: 0.7;
     cursor: not-allowed;
     box-shadow: none;
 }
@@ -364,37 +446,56 @@ body {
 .level-btn .stars {
     font-size: 0.5rem;
     margin-top: 2px;
-    color: var(--gold-accent);
+    color: #FFD700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .level-btn.locked .stars {
     opacity: 0;
 }
 
-@keyframes pulse {
-    0%, 100% { box-shadow: 0 3px 0 #c49a3d, 0 4px 8px var(--shadow-color), 0 0 0 0 rgba(212, 168, 71, 0.4); }
-    50% { box-shadow: 0 3px 0 #c49a3d, 0 4px 8px var(--shadow-color), 0 0 0 10px rgba(212, 168, 71, 0); }
+@keyframes pulse-gold {
+    0%, 100% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.5),
+            0 3px 0 #8B6914,
+            0 5px 15px var(--shadow-dark),
+            0 0 20px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.5),
+            0 3px 0 #8B6914,
+            0 5px 15px var(--shadow-dark),
+            0 0 35px rgba(255, 215, 0, 0.7);
+    }
 }
 
 /* ============================================
-   Game Screen
+   Game Screen - The Main Experience
    ============================================ */
 
 #game-screen {
-    background:
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23c4b896" width="100" height="100"/><circle fill="%23b8aa88" cx="50" cy="50" r="40" opacity="0.3"/></svg>') center/cover,
-        linear-gradient(180deg, var(--sky-warm) 0%, var(--cream) 30%, var(--stone-tan) 100%);
+    background-image: url('background.jpg');
+    background-position: center top;
 }
 
 .game-header {
+    position: relative;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0.75rem 1rem;
     padding-top: calc(0.75rem + var(--safe-top));
-    background: linear-gradient(180deg, rgba(93, 64, 55, 0.95) 0%, rgba(93, 64, 55, 0.9) 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(93, 64, 55, 0.95) 0%,
+        rgba(93, 64, 55, 0.9) 100%
+    );
     color: var(--text-light);
-    box-shadow: 0 4px 12px var(--shadow-color);
+    box-shadow: 0 4px 20px var(--shadow-dark);
+    border-bottom: 3px solid var(--wood-dark);
 }
 
 .level-info {
@@ -406,14 +507,15 @@ body {
 .level-label {
     font-size: 0.625rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.15em;
     opacity: 0.8;
 }
 
 .level-number {
     font-family: 'Cinzel', serif;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .move-counter {
@@ -432,8 +534,9 @@ body {
 
 .moves-value {
     font-family: 'Cinzel', serif;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .moves-optimal {
@@ -442,7 +545,7 @@ body {
 }
 
 /* ============================================
-   Game Board Area
+   Game Board Area - Sits on the Cobblestones
    ============================================ */
 
 .game-area {
@@ -451,31 +554,59 @@ body {
     align-items: center;
     justify-content: center;
     padding: 1rem;
+    /* Position board in the cobblestone area of background */
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .board-container {
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: 360px;
 }
 
+/* Wooden wine crate frame */
 .board-frame {
     position: relative;
-    background: linear-gradient(145deg, #a08050 0%, #8b6914 50%, #6d5010 100%);
+    background: linear-gradient(
+        145deg,
+        #B8956A 0%,
+        #A68B5B 15%,
+        #8B7355 50%,
+        #7A6548 85%,
+        #5D4037 100%
+    );
     border-radius: var(--border-radius-lg);
-    padding: var(--board-padding);
+    padding: 12px;
     box-shadow:
         inset 0 2px 4px rgba(255, 255, 255, 0.2),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
-        0 8px 24px var(--shadow-color),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+        0 8px 32px rgba(0, 0, 0, 0.5),
         0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+/* Wood grain texture overlay */
 .board-frame::before {
     content: '';
     position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius-lg);
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 8px,
+        rgba(0, 0, 0, 0.03) 8px,
+        rgba(0, 0, 0, 0.03) 16px
+    );
+    pointer-events: none;
+}
+
+/* Inner wooden border */
+.board-frame::after {
+    content: '';
+    position: absolute;
     inset: 6px;
-    border: 2px solid rgba(139, 105, 20, 0.5);
+    border: 2px solid rgba(139, 105, 20, 0.4);
     border-radius: calc(var(--border-radius-lg) - 4px);
     pointer-events: none;
 }
@@ -484,14 +615,25 @@ body {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: calc(var(--border-radius-lg) - var(--board-padding));
-    background: linear-gradient(145deg, #d4c9a9 0%, #c4b896 100%);
-    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.15);
+    border-radius: calc(var(--border-radius-lg) - 12px);
+    /* Stone/cobblestone playing surface */
+    background: linear-gradient(
+        145deg,
+        #D4C9A9 0%,
+        #C8BDA0 25%,
+        #C4B896 50%,
+        #BAB08E 75%,
+        #B0A686 100%
+    );
+    box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.1);
 }
 
+/* Exit indicator - arrow pointing right */
 .exit-indicator {
     position: absolute;
-    right: -20px;
+    right: -24px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -500,28 +642,35 @@ body {
 }
 
 .exit-arrow {
-    font-size: 1.5rem;
+    font-size: 2rem;
     color: var(--primary-red);
-    text-shadow: 0 2px 4px var(--shadow-color);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
     animation: bounce-right 1s infinite;
 }
 
 @keyframes bounce-right {
     0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
+    50% { transform: translateX(6px); }
 }
 
 /* ============================================
-   Game Controls
+   Game Controls - Bottom Panel
    ============================================ */
 
 .game-controls {
+    position: relative;
+    z-index: 10;
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 1rem;
     padding: 1rem;
-    padding-bottom: calc(1rem + var(--safe-bottom));
-    background: linear-gradient(0deg, rgba(93, 64, 55, 0.95) 0%, transparent 100%);
+    padding-bottom: calc(1.25rem + var(--safe-bottom));
+    background: linear-gradient(
+        0deg,
+        rgba(93, 64, 55, 0.95) 0%,
+        rgba(93, 64, 55, 0.85) 70%,
+        transparent 100%
+    );
 }
 
 .control-btn {
@@ -529,27 +678,38 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.75rem 1.25rem;
-    background: linear-gradient(145deg, var(--cream) 0%, var(--cream-dark) 100%);
+    padding: 0.75rem 1.5rem;
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.15s ease;
+
+    /* Wooden button style */
+    background: linear-gradient(
+        180deg,
+        #E8DCC8 0%,
+        #D4C9A9 30%,
+        #C4B896 70%,
+        #B0A686 100%
+    );
     box-shadow:
-        0 3px 0 var(--stone-dark),
-        0 4px 8px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 var(--cobble-dark),
+        0 5px 12px var(--shadow-dark);
 }
 
 .control-btn:active:not(:disabled) {
     transform: translateY(2px);
     box-shadow:
-        0 1px 0 var(--stone-dark),
-        0 2px 4px var(--shadow-color);
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 0 var(--cobble-dark),
+        0 2px 6px var(--shadow-dark);
 }
 
 .control-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    filter: grayscale(0.5);
 }
 
 .control-icon {
@@ -558,13 +718,14 @@ body {
 
 .control-label {
     font-size: 0.625rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-dark);
 }
 
 /* ============================================
-   Modals
+   Modals - Parchment/Paper Style
    ============================================ */
 
 .modal {
@@ -573,8 +734,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(61, 58, 53, 0.85);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
@@ -588,21 +749,28 @@ body {
 }
 
 .modal-content {
-    background: linear-gradient(145deg, var(--cream) 0%, var(--cream-dark) 100%);
+    background: linear-gradient(
+        145deg,
+        #F5F0E1 0%,
+        #EBE5D6 50%,
+        #E0D9C8 100%
+    );
     border-radius: var(--border-radius-lg);
     padding: 2rem;
     max-width: 90%;
     width: 340px;
     text-align: center;
     box-shadow:
-        0 8px 32px var(--shadow-color),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    transform: scale(0.9);
+        0 0 0 4px var(--wood-dark),
+        0 8px 40px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transform: scale(0.9) translateY(20px);
     transition: transform 0.3s ease;
+    position: relative;
 }
 
 .modal.active .modal-content {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
 }
 
 .modal-content h2 {
@@ -610,19 +778,20 @@ body {
     font-size: 1.75rem;
     color: var(--wood-dark);
     margin-bottom: 1rem;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .close-btn {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.75rem;
+    right: 0.75rem;
     width: 36px;
     height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    background: transparent;
+    background: rgba(0, 0, 0, 0.1);
     border: none;
     color: var(--text-dark);
     cursor: pointer;
@@ -631,25 +800,30 @@ body {
 }
 
 .close-btn:active {
-    background: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.2);
 }
 
-/* Victory Modal */
+/* ============================================
+   Victory Modal - Celebration!
+   ============================================ */
+
 .victory-content {
-    position: relative;
     overflow: hidden;
 }
 
 .victory-title {
-    font-size: 2rem;
-    color: var(--vine-green);
-    text-shadow: 2px 2px 0 var(--gold-accent);
+    font-size: 2.25rem !important;
+    color: var(--vine-green-dark) !important;
+    text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(139, 195, 105, 0.3) !important;
 }
 
 .victory-subtitle {
     color: var(--text-dark);
     opacity: 0.8;
     margin-bottom: 1.5rem;
+    font-size: 1.1rem;
 }
 
 .victory-stats {
@@ -666,7 +840,7 @@ body {
 
 .stat-value {
     font-family: 'Cinzel', serif;
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: var(--wood-dark);
 }
@@ -683,24 +857,27 @@ body {
 }
 
 .star {
-    font-size: 2rem;
-    color: var(--cobble-grey);
-    transition: color 0.3s ease, transform 0.3s ease;
+    font-size: 2.5rem;
+    color: #CCC;
+    transition: all 0.3s ease;
+    display: inline-block;
 }
 
 .star.filled {
-    color: var(--gold-accent);
-    text-shadow: 0 2px 4px rgba(212, 168, 71, 0.5);
+    color: #FFD700;
+    text-shadow:
+        0 0 10px rgba(255, 215, 0, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.star.filled:nth-child(1) { animation: star-pop 0.3s ease 0.1s both; }
-.star.filled:nth-child(2) { animation: star-pop 0.3s ease 0.2s both; }
-.star.filled:nth-child(3) { animation: star-pop 0.3s ease 0.3s both; }
+.star.filled:nth-child(1) { animation: star-pop 0.4s ease 0.1s both; }
+.star.filled:nth-child(2) { animation: star-pop 0.4s ease 0.25s both; }
+.star.filled:nth-child(3) { animation: star-pop 0.4s ease 0.4s both; }
 
 @keyframes star-pop {
-    0% { transform: scale(0); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
+    0% { transform: scale(0) rotate(-30deg); }
+    60% { transform: scale(1.4) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
 }
 
 .victory-buttons {
@@ -712,38 +889,44 @@ body {
 .victory-btn {
     flex: 1;
     padding: 0.875rem 1.5rem;
-    font-family: 'Lato', sans-serif;
+    font-family: 'Cinzel', serif;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.15s ease;
 }
 
 .victory-btn.primary {
-    background: linear-gradient(145deg, var(--vine-green-light) 0%, var(--vine-green) 100%);
+    background: linear-gradient(180deg, var(--vine-green-light) 0%, var(--vine-green) 50%, var(--vine-green-dark) 100%);
     color: var(--text-light);
-    box-shadow: 0 3px 0 var(--vine-green-dark);
+    box-shadow: 0 3px 0 #2D4A20, 0 5px 12px var(--shadow);
 }
 
 .victory-btn.secondary {
-    background: linear-gradient(145deg, var(--cream) 0%, var(--cream-dark) 100%);
+    background: linear-gradient(180deg, #E8DCC8 0%, #D4C9A9 50%, #C4B896 100%);
     color: var(--text-dark);
-    box-shadow: 0 3px 0 var(--stone-dark);
+    box-shadow: 0 3px 0 var(--cobble-dark), 0 5px 12px var(--shadow);
 }
 
 .victory-btn:active {
     transform: translateY(2px);
 }
 
-/* How to Play Modal */
+/* ============================================
+   How to Play Modal
+   ============================================ */
+
 .howto-content {
-    position: relative;
+    text-align: left;
+}
+
+.howto-content h2 {
+    text-align: center;
 }
 
 .howto-steps {
-    text-align: left;
     margin: 1.5rem 0;
 }
 
@@ -751,22 +934,29 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--border-radius);
 }
 
 .step-icon {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     flex-shrink: 0;
-    width: 40px;
+    width: 44px;
     text-align: center;
 }
 
 .howto-step p {
     font-size: 0.9375rem;
     line-height: 1.5;
+    margin: 0;
 }
 
-/* Pause Modal */
+/* ============================================
+   Pause Modal
+   ============================================ */
+
 .pause-buttons {
     display: flex;
     flex-direction: column;
@@ -774,7 +964,7 @@ body {
 }
 
 /* ============================================
-   Confetti Animation
+   Confetti Celebration
    ============================================ */
 
 .confetti {
@@ -790,8 +980,9 @@ body {
 
 .confetti-piece {
     position: absolute;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
     animation: confetti-fall 3s ease-out forwards;
 }
 
@@ -801,7 +992,7 @@ body {
         opacity: 1;
     }
     100% {
-        transform: translateY(300px) rotate(720deg);
+        transform: translateY(350px) rotate(720deg);
         opacity: 0;
     }
 }
@@ -816,12 +1007,23 @@ body {
     }
 }
 
-@media (min-height: 700px) {
+@media (min-height: 750px) {
     .game-area {
-        padding: 2rem 1rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .board-container {
+        max-width: 380px;
     }
 }
 
+@media (min-height: 850px) {
+    .board-container {
+        max-width: 400px;
+    }
+}
+
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -829,10 +1031,7 @@ body {
     }
 }
 
-/* ============================================
-   Landscape Mode Warning
-   ============================================ */
-
+/* Landscape warning */
 @media (orientation: landscape) and (max-height: 500px) {
     body::after {
         content: 'Please rotate your device to portrait mode';
@@ -843,6 +1042,7 @@ body {
         justify-content: center;
         background: var(--wood-dark);
         color: var(--text-light);
+        font-family: 'Cinzel', serif;
         font-size: 1.25rem;
         text-align: center;
         padding: 2rem;
